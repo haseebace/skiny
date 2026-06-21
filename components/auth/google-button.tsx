@@ -16,6 +16,7 @@ export function GoogleButton({ redirectTo, className }: GoogleButtonProps) {
   const [loading, setLoading] = useState(false)
 
   async function handleGoogle() {
+    if (!supabase) return
     setLoading(true)
     const origin = window.location.origin
     const finalRedirect = redirectTo

@@ -11,6 +11,11 @@ export function useAuth() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (!supabase) {
+      setLoading(false)
+      return
+    }
+
     supabase.auth.getUser().then(({ data: { user } }) => {
       setUser(user)
       setLoading(false)
@@ -27,7 +32,7 @@ export function useAuth() {
   }, [supabase])
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut()
+    await supabase?.auth.signOut()
   }, [supabase])
 
   return { user, loading, signOut }

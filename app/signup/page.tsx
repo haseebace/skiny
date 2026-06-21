@@ -32,6 +32,11 @@ export default function SignupPage() {
     setLoading(true)
 
     const supabase = createClient()
+    if (!supabase) {
+      setError("Authentication is not configured.")
+      setLoading(false)
+      return
+    }
     const { error } = await supabase.auth.signUp({
       email,
       password,
